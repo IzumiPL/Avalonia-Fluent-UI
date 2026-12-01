@@ -319,7 +319,7 @@ public partial class FluentWindow : Window
     {
         if (enable)
         {
-            Background = Brush.Parse(AvaloniaFluentTheme.Instance.IsDarkTheme ? "#30161616" : "#30F3F3F3");
+            Background = Brush.Parse(AvaloniaFluentTheme.Instance.IsDarkTheme ? "#70161616" : "#30F3F3F3");
             TransparencyLevelHint = [WindowTransparencyLevel.AcrylicBlur];
             return;
         }
@@ -346,7 +346,12 @@ public partial class FluentWindow : Window
     private void ResetBackground()
     {
         TransparencyLevelHint = [];
-        Background = Brush.Parse(AvaloniaFluentTheme.Instance.IsDarkTheme ? "#202020" : "#F0F4F9");
+        if (Application.Current!.TryGetResource("SystemFillColorSolidNeutralBackground", AvaloniaFluentTheme.Instance.CurrentTheme, out var color))
+        {
+            Background = new SolidColorBrush((Color)color!);
+        }
+        
+        // Background = Brush.Parse(AvaloniaFluentTheme.Instance.IsDarkTheme ? "#202020" : "#F0F4F9");
     }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
