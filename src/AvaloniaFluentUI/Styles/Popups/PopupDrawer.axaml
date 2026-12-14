@@ -7,12 +7,14 @@
 
   <ControlTheme x:Key="{x:Type ui:PopupDrawer}" TargetType="ui:PopupDrawer">
     <Setter Property="Background" Value="{DynamicResource ControlFillAttentionBackgroundBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="VerticalAlignment" Value="Stretch"/>
     <Setter Property="BorderBrush" Value="Transparent"/>
     <Setter Property="Padding" Value="0"/>
     <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ZIndex" Value="999"/>
 
     <Setter Property="Template">
       <ControlTemplate>

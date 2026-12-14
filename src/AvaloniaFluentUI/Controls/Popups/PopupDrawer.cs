@@ -120,9 +120,8 @@ public class PopupDrawer : ContentControl
     private bool _isWatchingInlineParent;
     private bool _isClosingWithoutAnimation;
 
-    private const double OpenDuration = 333;
-    private const double CloseDuration = 167;
-
+    private IDisposable? _rootBoundsWatcher;
+    
     public void Show()
     {
         SetCurrentValue(IsOpenProperty, true);
@@ -145,8 +144,6 @@ public class PopupDrawer : ContentControl
 
         return value;
     }
-
-    private IDisposable? _rootBoundsWatcher;
 
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -520,7 +517,7 @@ public class PopupDrawer : ContentControl
             var animation = new Animation
             {
                 Duration = TimeSpan.FromMilliseconds(
-                    IsOpen ? OpenDuration : CloseDuration),
+                    IsOpen ? 333 : 167),
 
                 FillMode = FillMode.Forward,
 

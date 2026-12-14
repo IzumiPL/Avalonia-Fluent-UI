@@ -1,4 +1,5 @@
 ﻿using Avalonia;
+using AvaloniaFluentUI.Controls;
 using AvaloniaFluentUI.Locale;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -16,6 +17,11 @@ public partial class PopupDrawerPageViewModel : ViewModelBase
 
     public double DrawerWidth => DrawerWidthText.ToDoubleOrZero();
     public double DrawerHeight => DrawerHeightText.ToDoubleOrZero();
+
+    public PopupDrawerMode[] DrawerPopupModes => [PopupDrawerMode.Inline, PopupDrawerMode.Overlay];
+
+    [ObservableProperty]
+    public partial PopupDrawerMode CurrentDrawerPopupMode { get; set; } = PopupDrawerMode.Inline;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(DrawerWidth))]
