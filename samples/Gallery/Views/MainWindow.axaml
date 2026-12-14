@@ -85,9 +85,9 @@
       <Setter Property="Margin" Value="3"/>
     </Style>
 
-    <Style Selector="view|AppSplashScreen">
-      <Setter Property="Background" Value="#FFFFFF"/>
-    </Style>
+    <!-- <Style Selector="view|AppSplashScreen"> -->
+    <!-- <Setter Property="Background" Value="#FFFFFF"/> -->
+    <!-- </Style> -->
   </Window.Styles>
 
   <!-- <Window.Background> -->
